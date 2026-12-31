@@ -1,6 +1,6 @@
 # Assistente RAG do tutorial do Python 3.12
 
-Assistente de terminal que responde perguntas sobre Python usando só o tutorial oficial em português (capítulos 3 a 9) e indica de qual trecho veio cada afirmação.
+Assistente que responde perguntas sobre Python usando só o tutorial oficial em português (capítulos 3 a 9) e indica de qual trecho veio cada afirmação. Funciona pelo terminal ou por uma página web local.
 
 **Autoria:** Rayssa Ferreira da Silva (trabalho individual)
 
@@ -21,6 +21,7 @@ flowchart LR
 | `buscas.py` | Busca lexical e busca vetorial, com filtros |
 | `geracao.py` | Monta o prompt, chama o LLM e confere as citações |
 | `assistente.py` | Programa de terminal |
+| `interface.py` e `web/index.html` | Página web local, com as mesmas buscas e o mesmo LLM |
 | `avaliar.py` | Calcula Recall@k, MRR e latência |
 | `testar_hnsw.py` | Compara a busca exata com o índice HNSW |
 | `gerar_respostas.py` | Gera as respostas avaliadas no relatório |
@@ -58,6 +59,16 @@ ollama pull qwen3:1.7b
 O texto coletado já está em `corpus`. Para baixar de novo, rode `coletar.py` antes do `ingerir.py`. O site pode ter mudado desde a coleta, e nesse caso os IDs esperados em `perguntas.json` precisam ser revistos.
 
 ## Uso
+
+### Página web
+
+```powershell
+.\.venv\Scripts\python interface.py
+```
+
+Abra http://localhost:8000 no navegador. O Docker Desktop e o Ollama precisam estar abertos. Para encerrar, use Ctrl+C no terminal. A página só pode ser acessada neste computador.
+
+### Terminal
 
 ```powershell
 # Buscar trechos (vetorial é o padrão)

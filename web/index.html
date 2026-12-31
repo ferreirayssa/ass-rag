@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistente do tutorial do Python</title>
+<style>
+:root { --fundo:#f6f7f9; --cartao:#fff; --texto:#1c2733; --suave:#5a6878; --linha:#d9dfe6; --azul:#22577f; --claro:#e6eff6; --amarelo:#ffd95a; --alerta:#8a4b00; --alerta-fundo:#fff4e0; }
+@media (prefers-color-scheme: dark) { :root { --fundo:#141a21; --cartao:#1d252e; --texto:#e8edf2; --suave:#a3b0be; --linha:#33404d; --azul:#8cc4ee; --claro:#243646; --alerta:#ffc98a; --alerta-fundo:#3a2b17; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.55 "Segoe UI",system-ui,sans-serif }
+main { max-width:860px; margin:0 auto; padding:40px 20px 64px }
+h1 { font-size:28px; line-height:1.2; margin:0 0 6px } h2 { font-size:18px; margin:32px 0 12px }
+p { margin:0 } .suave { color:var(--suave) } .pequeno { font-size:14px }
+form { margin-top:24px }
+textarea { width:100%; min-height:76px; padding:12px 14px; font:inherit; color:inherit; background:var(--cartao); border:1px solid var(--linha); border-radius:8px; resize:vertical }
+.controles { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-top:12px }
+label { display:grid; gap:4px; font-size:14px; color:var(--suave) }
+select,button { font:inherit; min-height:42px; border-radius:8px; border:1px solid var(--linha); padding:0 12px; background:var(--cartao); color:var(--texto) }
+select { font-size:15px; max-width:240px }
+button { cursor:pointer; font-weight:600 }
+.principal { background:#22577f; border-color:#22577f; color:#fff; margin-left:auto }
+button:disabled { opacity:.55; cursor:wait }
+:focus-visible { outline:3px solid var(--amarelo); outline-offset:2px }
+.cartao { background:var(--cartao); border:1px solid var(--linha); border-radius:8px; padding:16px 18px }
+.resposta p + p { margin-top:10px }
+.insuficiente { background:var(--alerta-fundo); color:var(--alerta); border-color:currentColor }
+.cita { min-height:0; padding:1px 7px; margin-left:5px; font:600 13px Consolas,monospace; background:var(--claro); color:var(--azul); border:0; border-radius:5px }
+#trechos { display:grid; gap:12px } #trechos .citado { border-color:var(--azul) } #trechos .foco { box-shadow:0 0 0 3px var(--amarelo) }
+.topo { display:flex; flex-wrap:wrap; gap:4px 14px; align-items:baseline } .topo code { font-weight:700 }
+.selo { font-size:13px; font-weight:600; color:var(--azul) }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0; font:14px/1.5 Consolas,monospace; max-height:7.5em; overflow:hidden } .aberto pre { max-height:none }
+.links { display:flex; gap:16px; align-items:center } a,.link { color:var(--azul) } .link { min-height:0; padding:0; background:none; border:0; font-size:14px; text-decoration:underline }
+[hidden] { display:none !important }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pergunte ao tutorial do Python</h1>
+  <p class="suave">As respostas usam só os capítulos 3 a 9 do tutorial oficial e mostram de onde veio cada frase.</p>
+
+  <form id="form">
+    <textarea id="pergunta" aria-label="Sua pergunta" maxlength="500" required placeholder="Ex.: Como remover um item de uma lista?"></textarea>
+    <div class="controles">
+      <label>Busca
+        <select id="metodo"><option value="vetorial">Por significado</option><option value="lexical">Por palavras</option></select></label>
+      <label>Trechos
+        <select id="k"><option>3</option><option>5</option></select></label>
+      <label>Capítulo
+        <select id="capitulo"><option value="">Todos</option><option value="3">3. Introdução informal</option><option value="4">4. Controle de fluxo</option><option value="5">5. Estruturas de dados</option><option value="6">6. Módulos</option><option value="7">7. Entrada e saída</option><option value="8">8. Erros e exceções</option><option value="9">9. Classes</option></select></label>
+      <button class="principal" value="responder">Perguntar</button>
+      <button value="buscar">Só buscar trechos</button>
+    </div>
+  </form>
+
+  <section id="areaResposta" aria-live="polite" hidden><h2>Resposta</h2><div id="resposta" class="cartao resposta"></div><p id="rodape" class="suave pequeno" style="margin-top:8px"></p></section>
+  <section id="areaTrechos" hidden><h2 id="tituloTrechos"></h2><div id="trechos"></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// textContent em tudo: nada do que vem do banco ou do LLM vira HTML
+const el = (tag, texto, classe) => { const e = document.createElement(tag); if (texto != null) e.textContent = texto; if (classe) e.className = classe; return e; };
+
+async function chamar(rota, dados) {
+  let r;
+  try { r = await fetch(rota, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) }); }
+  catch { throw new Error("O servidor não respondeu. Veja se o interface.py está rodando."); }
+  const json = await r.json();
+  if (!r.ok) throw new Error(json.erro || "Algo falhou.");
+  return json;
+}
+
+function mostrarTrechos({ trechos, tempo_ms }) {
+  $("areaTrechos").hidden = false;
+  $("tituloTrechos").textContent = trechos.length ? `Trechos encontrados em ${tempo_ms} ms` : "Nenhum trecho encontrado";
+  $("trechos").replaceChildren(...trechos.map((t, i) => {
+    const c = el("article", null, "cartao"); c.id = t.id; c.tabIndex = -1;
+    const topo = el("div", null, "topo");
+    topo.append(el("span", `${i + 1}.`), el("code", t.id), el("span", t.distancia == null ? `${t.pontos} termo(s) em comum`
+      : `distância ${t.distancia.toFixed(4)}, similaridade ${t.similaridade.toFixed(4)}`, "suave pequeno"));
+    const links = el("div", null, "links"), mais = el("button", "Ver trecho inteiro", "link"), fonte = el("a", "Abrir no tutorial", "pequeno");
+    mais.type = "button"; mais.onclick = () => { mais.textContent = c.classList.toggle("aberto") ? "Recolher" : "Ver trecho inteiro"; };
+    fonte.href = t.url; fonte.target = "_blank"; fonte.rel = "noopener";
+    links.append(mais, fonte); c.append(topo, el("pre", t.conteudo), links);
+    return c;
+  }));
+}
+
+function mostrarResposta(r) {
+  const caixa = $("resposta");
+  caixa.classList.toggle("insuficiente", !r.suficiente);
+  if (!r.suficiente) caixa.replaceChildren(el("p", "Os trechos encontrados não respondem a essa pergunta. Ela pode estar fora dos capítulos 3 a 9."));
+  else caixa.replaceChildren(...r.resposta.split("\n").map(linha => {
+    const p = el("p"), m = linha.match(/^- (.*) \[([^\]]+)\]$/);
+    if (!m) { p.textContent = linha; return p; }
+    p.append(m[1]);
+    for (const id of m[2].split(", ")) {
+      const b = el("button", id, "cita"); b.type = "button"; b.title = "Ver o trecho citado";
+      b.onclick = () => { document.querySelectorAll(".foco").forEach(x => x.classList.remove("foco"));
+        const alvo = $(id); alvo.classList.add("foco", "aberto"); alvo.querySelector(".link").textContent = "Recolher";
+        alvo.focus({ preventScroll: true }); alvo.scrollIntoView({ block: "center" }); };
+      p.append(b);
+    }
+    return p;
+  }));
+  $("rodape").textContent = `Modelo ${r.modelo}${r.tempo_s ? `, ${r.tempo_s} s` : ""}. Confira a fonte: o modelo pode errar.`;
+  for (const id of r.citados) { const c = $(id); c.classList.add("citado"); c.querySelector(".topo").append(el("span", "Citado na resposta", "selo")); }
+}
+
+$("form").onsubmit = async ev => {
+  ev.preventDefault();
+  const responder = ev.submitter?.value !== "buscar", botoes = document.querySelectorAll("form button");
+  const dados = { pergunta: $("pergunta").value, metodo: $("metodo").value, k: +$("k").value, capitulo: $("capitulo").value };
+  botoes.forEach(b => b.disabled = true);
+  $("areaResposta").hidden = !responder; $("rodape").textContent = ""; $("areaTrechos").hidden = true;
+  $("resposta").classList.remove("insuficiente"); $("resposta").replaceChildren(el("p", "Buscando os trechos...", "suave"));
+  let relogio;
+  try {
+    mostrarTrechos(await chamar("/api/buscar", dados));
+    if (responder) {
+      const inicio = Date.now(), aviso = el("p", "", "suave"); $("resposta").replaceChildren(aviso);
+      const contar = () => aviso.textContent = `Escrevendo a resposta com base nos trechos abaixo. Costuma levar cerca de 1 minuto (${Math.round((Date.now() - inicio) / 1000)} s).`;
+      contar(); relogio = setInterval(contar, 1000);
+      const r = await chamar("/api/responder", dados); clearInterval(relogio); mostrarResposta(r);
+    }
+  } catch (erro) {
+    $("areaResposta").hidden = false; $("resposta").classList.add("insuficiente"); $("resposta").replaceChildren(el("p", erro.message));
+  } finally { clearInterval(relogio); botoes.forEach(b => b.disabled = false); }
+};
+$("pergunta").onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey) { ev.preventDefault(); $("form").requestSubmit(document.querySelector(".principal")); } };
+</script>
+</body>
+</html>
