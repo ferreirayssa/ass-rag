@@ -44,7 +44,11 @@ def carregar_modelo():
     if dll.exists():
         ctypes.WinDLL(str(dll))
     from sentence_transformers import SentenceTransformer
-    return SentenceTransformer(MODELO, revision=REVISAO, device="cpu")
+    opcoes = {"revision": REVISAO, "device": "cpu"}
+    try:  # usa a copia ja baixada, sem acessar a internet
+        return SentenceTransformer(MODELO, local_files_only=True, **opcoes)
+    except OSError:  # primeira vez: baixa do Hugging Face
+        return SentenceTransformer(MODELO, **opcoes)
 
 
 def embedding_da_pergunta(pergunta):
