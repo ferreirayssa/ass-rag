@@ -4,7 +4,7 @@ Assistente de terminal que responde perguntas sobre Python usando só o tutorial
 
 **Autoria:** Rayssa Ferreira da Silva (trabalho individual)
 
-**Uso de IA:** o código e a documentação foram desenvolvidos com apoio do Claude (Anthropic). A declaração completa está no relatório.
+**Uso de IA:** o código e a documentação foram desenvolvidos com apoio do Claude (Anthropic). A declaração completa está em `relatorio.docx`.
 
 ## Como funciona
 
@@ -24,6 +24,7 @@ flowchart LR
 | `avaliar.py` | Calcula Recall@k, MRR e latência |
 | `testar_hnsw.py` | Compara a busca exata com o índice HNSW |
 | `gerar_respostas.py` | Gera as respostas avaliadas no relatório |
+| `demonstracao.py` | Demonstração guiada, passo a passo |
 | `perguntas.json` | As 12 perguntas e os trechos esperados |
 
 ## Requisitos
@@ -72,6 +73,12 @@ O texto coletado já está em `corpus`. Para baixar de novo, rode `coletar.py` a
 
 # Ver o prompt sem chamar o LLM
 .\.venv\Scripts\python assistente.py perguntar "Como remover um item de uma lista?" --so-prompt
+```
+
+Demonstração guiada, com Enter entre as etapas:
+
+```powershell
+.\.venv\Scripts\python demonstracao.py
 ```
 
 ## Repetir o experimento
