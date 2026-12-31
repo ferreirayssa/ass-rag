@@ -1,0 +1,49 @@
+﻿pergunta;categoria;ids_esperados;metodo;k;ids_retornados;relevancia_humana;distancias;recall;primeiro_relevante;rr;latencia_ms
+P01;direta;datastructures-5.1.3-p2 datastructures-5.1.3-p3;lexical;3;classes-9.10-p1 classes-9.3.1-p1 controlflow-4.2-p1;N N N;;0.0;ausente;0;54.47
+P01;direta;datastructures-5.1.3-p2 datastructures-5.1.3-p3;lexical;5;classes-9.10-p1 classes-9.3.1-p1 controlflow-4.2-p1 controlflow-4.5-p1 controlflow-4.5-p2;N N N N N;;0.0;ausente;0;51.27
+P01;direta;datastructures-5.1.3-p2 datastructures-5.1.3-p3;vetorial;3;datastructures-5.1.3-p2 datastructures-5.1.3-p1 datastructures-5.1.4-p1;S N N;0.1230 0.1394 0.1407;0.5;1;1.0;37.74
+P01;direta;datastructures-5.1.3-p2 datastructures-5.1.3-p3;vetorial;5;datastructures-5.1.3-p2 datastructures-5.1.3-p1 datastructures-5.1.4-p1 datastructures-5.1.4-p2 datastructures-5.1.3-p4;S N N N N;0.1230 0.1394 0.1407 0.1431 0.1473;0.5;1;1.0;36.67
+P02;direta;controlflow-4.9.2-p3;lexical;3;controlflow-4.9.1-p2 classes-9.2-p3 classes-9.3.1-p1;N N N;;0.0;ausente;0;47.7
+P02;direta;controlflow-4.9.2-p3;lexical;5;controlflow-4.9.1-p2 classes-9.2-p3 classes-9.3.1-p1 classes-9.3.2-p1 classes-9.3.3-p2;N N N N N;;0.0;ausente;0;48.25
+P02;direta;controlflow-4.9.2-p3;vetorial;3;controlflow-4.9.3.4-p1 controlflow-4.8-p3 controlflow-4.9.3-p1;N N N;0.1279 0.1314 0.1321;0.0;ausente;0;50.12
+P02;direta;controlflow-4.9.2-p3;vetorial;5;controlflow-4.9.3.4-p1 controlflow-4.8-p3 controlflow-4.9.3-p1 controlflow-4.9.2-p3 controlflow-4.9.3.4-p3;N N N S N;0.1279 0.1314 0.1321 0.1329 0.1334;1.0;4;0.25;44.12
+P03;direta;errors-8.7-p1 errors-8.7-p2 errors-8.7-p3;lexical;3;errors-8.3-p1 errors-8.3-p2 errors-8.7-p1;N N S;;0.3333;3;0.3333;51.85
+P03;direta;errors-8.7-p1 errors-8.7-p2 errors-8.7-p3;lexical;5;errors-8.3-p1 errors-8.3-p2 errors-8.7-p1 errors-8.7-p2 controlflow-4.5-p2;N N S S N;;0.6667;3;0.3333;53.08
+P03;direta;errors-8.7-p1 errors-8.7-p2 errors-8.7-p3;vetorial;3;errors-8.7-p1 errors-8.3-p2 errors-8.7-p3;S N S;0.1008 0.1008 0.1079;0.6667;1;1.0;40.43
+P03;direta;errors-8.7-p1 errors-8.7-p2 errors-8.7-p3;vetorial;5;errors-8.7-p1 errors-8.3-p2 errors-8.7-p3 errors-8.3-p1 controlflow-4.5-p2;S N S N N;0.1008 0.1008 0.1079 0.1114 0.1115;0.6667;1;1.0;38.56
+P04;direta;classes-9.9-p1;lexical;3;classes-9.9-p1 controlflow-4.6-p1 classes-9.2-p2;S N N;;1.0;1;1.0;58.32
+P04;direta;classes-9.9-p1;lexical;5;classes-9.9-p1 controlflow-4.6-p1 classes-9.2-p2 classes-9.2-p3 classes-9.2-p5;S N N N N;;1.0;1;1.0;61.14
+P04;direta;classes-9.9-p1;vetorial;3;classes-9.9-p1 classes-9.10-p1 classes-9.5-p2;S N N;0.1097 0.1562 0.1562;1.0;1;1.0;40.01
+P04;direta;classes-9.9-p1;vetorial;5;classes-9.9-p1 classes-9.10-p1 classes-9.5-p2 modules-6.1-p1 classes-9.2-p7;S N N N N;0.1097 0.1562 0.1562 0.1581 0.1582;1.0;1;1.0;38.17
+P05;parafrase;introduction-3.2-p1 introduction-3.2-p2 controlflow-4.2-p1 controlflow-4.3-p1 controlflow-4.8-p1;lexical;3;controlflow-4.5-p2 inputoutput-7.1-p1 classes-9.5.1-p1;N N N;;0.0;ausente;0;48.66
+P05;parafrase;introduction-3.2-p1 introduction-3.2-p2 controlflow-4.2-p1 controlflow-4.3-p1 controlflow-4.8-p1;lexical;5;controlflow-4.5-p2 inputoutput-7.1-p1 classes-9.5.1-p1 classes-9.7-p1 controlflow-4.6-p1;N N N N N;;0.0;ausente;0;71.68
+P05;parafrase;introduction-3.2-p1 introduction-3.2-p2 controlflow-4.2-p1 controlflow-4.3-p1 controlflow-4.8-p1;vetorial;3;controlflow-4.10-p2 controlflow-4.10-p1 controlflow-4.2-p1;N N S;0.1393 0.1481 0.1493;0.2;3;0.3333;41.76
+P05;parafrase;introduction-3.2-p1 introduction-3.2-p2 controlflow-4.2-p1 controlflow-4.3-p1 controlflow-4.8-p1;vetorial;5;controlflow-4.10-p2 controlflow-4.10-p1 controlflow-4.2-p1 introduction-3.2-p2 errors-8.3-p6;N N S S N;0.1393 0.1481 0.1493 0.1516 0.1539;0.4;3;0.3333;42.97
+P06;parafrase;errors-8.3-p1;lexical;3;classes-9.6-p2 controlflow-4.9.4-p1 controlflow-4.9.7-p1;N N N;;0.0;ausente;0;50.08
+P06;parafrase;errors-8.3-p1;lexical;5;classes-9.6-p2 controlflow-4.9.4-p1 controlflow-4.9.7-p1 errors-8.3-p1 inputoutput-7.1.2-p2;N N N S N;;1.0;4;0.25;71.1
+P06;parafrase;errors-8.3-p1;vetorial;3;datastructures-5.5-p2 controlflow-4.10-p2 inputoutput-7.1.2-p2;N N N;0.1473 0.1514 0.1549;0.0;ausente;0;40.83
+P06;parafrase;errors-8.3-p1;vetorial;5;datastructures-5.5-p2 controlflow-4.10-p2 inputoutput-7.1.2-p2 introduction-3-p1 controlflow-4.9.7-p3;N N N N N;0.1473 0.1514 0.1549 0.1553 0.1568;0.0;ausente;0;40.22
+P07;parafrase;introduction-3.2-p3 inputoutput-7.1-p1 inputoutput-7.1-p3 inputoutput-7.1.1-p1 inputoutput-7.1.1-p2 inputoutput-7.1.2-p1 inputoutput-7.1.4-p1;lexical;3;introduction-3.1.3-p2 classes-9.3.2-p1 controlflow-4.7-p1;N N N;;0.0;ausente;0;70.47
+P07;parafrase;introduction-3.2-p3 inputoutput-7.1-p1 inputoutput-7.1-p3 inputoutput-7.1.1-p1 inputoutput-7.1.1-p2 inputoutput-7.1.2-p1 inputoutput-7.1.4-p1;lexical;5;introduction-3.1.3-p2 classes-9.3.2-p1 controlflow-4.7-p1 controlflow-4.7-p2 controlflow-4.9.4-p1;N N N N N;;0.0;ausente;0;83.01
+P07;parafrase;introduction-3.2-p3 inputoutput-7.1-p1 inputoutput-7.1-p3 inputoutput-7.1.1-p1 inputoutput-7.1.1-p2 inputoutput-7.1.2-p1 inputoutput-7.1.4-p1;vetorial;3;datastructures-5.6-p1 introduction-3.1.2-p4 classes-9.3.5-p1;N N N;0.1585 0.1586 0.1587;0.0;ausente;0;43.96
+P07;parafrase;introduction-3.2-p3 inputoutput-7.1-p1 inputoutput-7.1-p3 inputoutput-7.1.1-p1 inputoutput-7.1.1-p2 inputoutput-7.1.2-p1 inputoutput-7.1.4-p1;vetorial;5;datastructures-5.6-p1 introduction-3.1.2-p4 classes-9.3.5-p1 classes-9.3.3-p1 introduction-3.1.1-p2;N N N N N;0.1585 0.1586 0.1587 0.1600 0.1603;0.0;ausente;0;44.79
+P08;parafrase;datastructures-5.5-p2;lexical;3;classes-9.2-p2 classes-9.2-p4 classes-9.3.5-p1;N N N;;0.0;ausente;0;52.76
+P08;parafrase;datastructures-5.5-p2;lexical;5;classes-9.2-p2 classes-9.2-p4 classes-9.3.5-p1 classes-9.3.5-p2 controlflow-4.7-p6;N N N N N;;0.0;ausente;0;59.86
+P08;parafrase;datastructures-5.5-p2;vetorial;3;controlflow-4.9.3.5-p1 inputoutput-7.1.2-p2 classes-9.10-p2;N N N;0.1540 0.1546 0.1566;0.0;ausente;0;46.94
+P08;parafrase;datastructures-5.5-p2;vetorial;5;controlflow-4.9.3.5-p1 inputoutput-7.1.2-p2 classes-9.10-p2 controlflow-4.10-p2 controlflow-4.9.3.3-p1;N N N N N;0.1540 0.1546 0.1566 0.1574 0.1580;0.0;ausente;0;44.77
+P09;contexto;controlflow-4.9.1-p1;lexical;3;controlflow-4.9.1-p1 classes-9.2-p3 controlflow-4.3-p2;S N N;;1.0;1;1.0;66.69
+P09;contexto;controlflow-4.9.1-p1;lexical;5;controlflow-4.9.1-p1 classes-9.2-p3 controlflow-4.3-p2 classes-9-p2 classes-9.1-p1;S N N N N;;1.0;1;1.0;79.85
+P09;contexto;controlflow-4.9.1-p1;vetorial;3;controlflow-4.9.1-p1 errors-8.10-p2 errors-8.9-p3;S N N;0.1175 0.1424 0.1433;1.0;1;1.0;43.16
+P09;contexto;controlflow-4.9.1-p1;vetorial;5;controlflow-4.9.1-p1 errors-8.10-p2 errors-8.9-p3 errors-8.3-p1 errors-8.2-p1;S N N N N;0.1175 0.1424 0.1433 0.1438 0.1471;1.0;1;1.0;48.68
+P10;contexto;classes-9.3.5-p1 classes-9.3.5-p2;lexical;3;classes-9.3.5-p1 controlflow-4.7-p3 classes-9.3.2-p1;S N N;;0.5;1;1.0;78.59
+P10;contexto;classes-9.3.5-p1 classes-9.3.5-p2;lexical;5;classes-9.3.5-p1 controlflow-4.7-p3 classes-9.3.2-p1 classes-9.3.5-p2 classes-9.5-p1;S N N S N;;1.0;1;1.0;81.5
+P10;contexto;classes-9.3.5-p1 classes-9.3.5-p2;vetorial;3;classes-9.3.5-p2 classes-9.3.5-p1 classes-9.3.5-p3;S S N;0.1180 0.1250 0.1335;1.0;1;1.0;46.22
+P10;contexto;classes-9.3.5-p1 classes-9.3.5-p2;vetorial;5;classes-9.3.5-p2 classes-9.3.5-p1 classes-9.3.5-p3 classes-9.3-p1 datastructures-5-p1;S S N N N;0.1180 0.1250 0.1335 0.1421 0.1461;1.0;1;1.0;55.04
+P11;fora;;lexical;3;classes-9-p2 classes-9.2-p6 controlflow-4.1-p1;N N N;;;;;59.63
+P11;fora;;lexical;5;classes-9-p2 classes-9.2-p6 controlflow-4.1-p1 datastructures-5.1.4-p2 datastructures-5.6-p1;N N N N N;;;;;71.46
+P11;fora;;vetorial;3;modules-6.4-p2 errors-8.10-p2 controlflow-4.2-p2;N N N;0.1549 0.1551 0.1583;;;;42.3
+P11;fora;;vetorial;5;modules-6.4-p2 errors-8.10-p2 controlflow-4.2-p2 errors-8.9-p3 controlflow-4.10-p2;N N N N N;0.1549 0.1551 0.1583 0.1588 0.1594;;;;46.69
+P12;fora;;lexical;3;classes-9.3.2-p2 classes-9.4-p3 classes-9.4-p4;N N N;;;;;71.99
+P12;fora;;lexical;5;classes-9.3.2-p2 classes-9.4-p3 classes-9.4-p4 classes-9.9-p1 controlflow-4.10-p1;N N N N N;;;;;68.2
+P12;fora;;vetorial;3;datastructures-5.6-p3 controlflow-4.7-p4 datastructures-5.1.4-p2;N N N;0.1711 0.1718 0.1728;;;;47.89
+P12;fora;;vetorial;5;datastructures-5.6-p3 controlflow-4.7-p4 datastructures-5.1.4-p2 datastructures-5.1.3-p3 inputoutput-7.1.2-p4;N N N N N;0.1711 0.1718 0.1728 0.1741 0.1761;;;;48.63
