@@ -3,70 +3,99 @@
   "id": "P01",
   "categoria": "direta",
   "pergunta": "Qual é a sintaxe de uma list comprehension com condição if?",
-  "esperados": [],
+  "esperados": [
+   "datastructures-5.1.3-p2",
+   "datastructures-5.1.3-p3"
+  ],
   "justificativa": ""
  },
  {
   "id": "P02",
   "categoria": "direta",
   "pergunta": "Qual é a diferença entre *args e **kwargs na definição de uma função?",
-  "esperados": [],
+  "esperados": [
+   "controlflow-4.9.2-p3"
+  ],
   "justificativa": ""
  },
  {
   "id": "P03",
   "categoria": "direta",
   "pergunta": "Quando a cláusula finally é executada em um bloco try?",
-  "esperados": [],
+  "esperados": [
+   "errors-8.7-p1",
+   "errors-8.7-p3"
+  ],
   "justificativa": ""
  },
  {
   "id": "P04",
   "categoria": "direta",
   "pergunta": "O que a instrução yield faz em uma função geradora?",
-  "esperados": [],
+  "esperados": [
+   "classes-9.9-p1"
+  ],
   "justificativa": ""
  },
  {
   "id": "P05",
   "categoria": "parafrase",
   "pergunta": "Como faço pra repetir uma coisa várias vezes sem ficar copiando e colando o código?",
-  "esperados": [],
+  "esperados": [
+   "controlflow-4.2-p1",
+   "controlflow-4.3-p1"
+  ],
   "justificativa": ""
  },
  {
   "id": "P06",
   "categoria": "parafrase",
   "pergunta": "Meu programa quebra quando a pessoa digita letra em vez de número, como evito isso?",
-  "esperados": [],
+  "esperados": [
+   "errors-8.3-p1"
+  ],
   "justificativa": ""
  },
  {
   "id": "P07",
   "categoria": "parafrase",
   "pergunta": "Como coloco o valor de uma variável no meio de uma frase?",
-  "esperados": [],
+  "esperados": [
+   "inputoutput-7.1-p1",
+   "inputoutput-7.1.1-p1",
+   "inputoutput-7.1.1-p2",
+   "inputoutput-7.1.2-p1",
+   "inputoutput-7.1.4-p1",
+   "introduction-3.2-p3"
+  ],
   "justificativa": ""
  },
  {
   "id": "P08",
   "categoria": "parafrase",
   "pergunta": "Como guardo o nome e o telefone de cada pessoa e depois acho o telefone só pelo nome?",
-  "esperados": [],
+  "esperados": [
+   "datastructures-5.5-p2"
+  ],
   "justificativa": ""
  },
  {
   "id": "P09",
   "categoria": "contexto",
   "pergunta": "No exemplo da função ask_ok, o que acontece quando as tentativas (retries) acabam?",
-  "esperados": [],
+  "esperados": [
+   "controlflow-4.9.1-p1"
+  ],
   "justificativa": ""
  },
  {
   "id": "P10",
   "categoria": "contexto",
   "pergunta": "No exemplo da classe Dog, por que o truque ensinado a um cachorro aparece também no outro quando tricks é uma variável de classe?",
-  "esperados": [],
+  "esperados": [
+   "classes-9.3.5-p1",
+   "classes-9.3.5-p2"
+  ],
   "justificativa": ""
  },
  {
