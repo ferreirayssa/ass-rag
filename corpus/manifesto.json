@@ -1,0 +1,77 @@
+{
+ "licenca_url": "https://docs.python.org/pt-br/3.12/license.html",
+ "licenca": "Documentacao sob a PSF License Version 2; exemplos de codigo tambem sob a Zero-Clause BSD License.",
+ "autoria": "Python Software Foundation e tradutores",
+ "documentos": [
+  {
+   "documento": "introduction",
+   "capitulo": 3,
+   "titulo": "Uma introdução informal ao Python",
+   "url": "https://docs.python.org/pt-br/3.12/tutorial/introduction.html",
+   "versao": "3.12.16",
+   "coletado_em": "2026-12-31T13:22:33+00:00",
+   "secoes": 6,
+   "sha256": "c263a82c13c3449d18b5a4c707669c277442dbc993e254073a09a6a3883ee306"
+  },
+  {
+   "documento": "controlflow",
+   "capitulo": 4,
+   "titulo": "Mais ferramentas de controle de fluxo",
+   "url": "https://docs.python.org/pt-br/3.12/tutorial/controlflow.html",
+   "versao": "3.12.16",
+   "coletado_em": "2026-12-31T13:22:34+00:00",
+   "secoes": 24,
+   "sha256": "80665192fce69c874f78d0ab0bdacd286b29666e2ffcf2e4456ca408e0e0e04c"
+  },
+  {
+   "documento": "datastructures",
+   "capitulo": 5,
+   "titulo": "Estruturas de dados",
+   "url": "https://docs.python.org/pt-br/3.12/tutorial/datastructures.html",
+   "versao": "3.12.16",
+   "coletado_em": "2026-12-31T13:22:34+00:00",
+   "secoes": 13,
+   "sha256": "d52c709922ed2fb02e7d00968b84ba1145117d0ded71f53a08b28edf45b999a6"
+  },
+  {
+   "documento": "modules",
+   "capitulo": 6,
+   "titulo": "Módulos",
+   "url": "https://docs.python.org/pt-br/3.12/tutorial/modules.html",
+   "versao": "3.12.16",
+   "coletado_em": "2026-12-31T13:22:35+00:00",
+   "secoes": 11,
+   "sha256": "9a39e6a53f1a284e48a9ec63cfc7c02225bc49abb1dec7a33aa499044ca86876"
+  },
+  {
+   "documento": "inputoutput",
+   "capitulo": 7,
+   "titulo": "Entrada e Saída",
+   "url": "https://docs.python.org/pt-br/3.12/tutorial/inputoutput.html",
+   "versao": "3.12.16",
+   "coletado_em": "2026-12-31T13:22:35+00:00",
+   "secoes": 9,
+   "sha256": "85a7f27c0688b0c6a067b91ef0505525d09562561e0ef05c7f94ae619a95cf25"
+  },
+  {
+   "documento": "errors",
+   "capitulo": 8,
+   "titulo": "Erros e exceções",
+   "url": "https://docs.python.org/pt-br/3.12/tutorial/errors.html",
+   "versao": "3.12.16",
+   "coletado_em": "2026-12-31T13:22:36+00:00",
+   "secoes": 11,
+   "sha256": "da2e9e00ea48d604349abd60dfddeaf5c92685d382df174abb4bb18a12313be6"
+  },
+  {
+   "documento": "classes",
+   "capitulo": 9,
+   "titulo": "Classes",
+   "url": "https://docs.python.org/pt-br/3.12/tutorial/classes.html",
+   "versao": "3.12.16",
+   "coletado_em": "2026-12-31T13:22:37+00:00",
+   "secoes": 18,
+   "sha256": "f15a47609d8e6ecc36ec66ffd4a5373943f7449393831b273ad93d645a4aca1f"
+  }
+ ]
+}
