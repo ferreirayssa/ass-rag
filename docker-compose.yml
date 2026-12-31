@@ -1,0 +1,18 @@
+services:
+  banco:
+    image: pgvector/pgvector:pg17
+    container_name: rag-banco
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_DB: rag
+      POSTGRES_PASSWORD: ${DB_SENHA:?crie o arquivo .env a partir do .env.example}
+    ports:
+      - "127.0.0.1:${DB_PORTA:-5433}:5432"
+    volumes:
+      - dados:/var/lib/postgresql/data   # os dados sobrevivem ao reinicio
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
+      interval: 3s
+      retries: 20
+volumes:
+  dados:
